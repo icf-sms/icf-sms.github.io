@@ -1,116 +1,231 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="External review site for the Inbound Call Failure - SMS Fallback BRD draft.">
-  <title>Inbound Call Failure · SMS Fallback</title>
+  <title>Inbound Call Failure &amp; SMS Fallback to Zalo | BRD</title>
   <style>
-    :root{--navy:#102a43;--ink:#243b53;--muted:#627d98;--line:#d9e2ec;--wash:#f5f8fb;--teal:#087f8c;--teal-soft:#d9f2f2;--amber:#b7791f;--amber-soft:#fff4d6;--green:#247a52;--shadow:0 18px 50px rgba(16,42,67,.10)}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#eef3f7}
-    .shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:26px 20px}.brand{display:flex;gap:12px;align-items:flex-start;margin-bottom:24px}.mark{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;letter-spacing:-.04em}.brand strong{display:block;color:var(--navy);font-size:14px;line-height:1.25}.brand span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:800}.nav{display:grid;gap:4px;margin-top:12px}.nav a{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;padding:7px 9px;border-radius:8px;font-size:13px}.nav a:hover,.nav a.active{background:var(--wash);color:var(--navy)}.num{width:24px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}.state{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#cbd5e1}.done .state{background:var(--teal)}.locked{color:#829ab1!important}.locked .state{background:#d9e2ec}.sidebar-note{border-top:1px solid var(--line);margin-top:22px;padding-top:15px;color:var(--muted);font-size:12px}.sidebar-note b{color:var(--ink)}
-    main{min-width:0;padding:34px clamp(20px,5vw,72px) 64px}.content{max-width:1060px;margin:auto}.hero{background:linear-gradient(135deg,#102a43 0%,#173f5f 62%,#087f8c 140%);color:#fff;border-radius:18px;padding:clamp(28px,5vw,60px);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-100px;top:-150px}.hero h1{font-size:clamp(30px,5vw,58px);line-height:1.05;letter-spacing:-.045em;max-width:720px;margin:12px 0 18px}.hero p{max-width:680px;color:#dbeafe;font-size:17px;margin:0}.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 10px;font-size:12px;color:#e8f4f8;background:rgba(255,255,255,.07)}.section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,38px);margin-top:24px;box-shadow:0 8px 24px rgba(16,42,67,.04)}.section h2{color:var(--navy);font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.03em;margin:6px 0 13px}.section h3{color:var(--navy);font-size:17px;margin:26px 0 8px}.section p{max-width:850px;margin:8px 0}.section-intro{color:var(--muted);font-size:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.card{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:16px}.card b{display:block;color:var(--navy);margin-bottom:3px}.card span{color:var(--muted);font-size:14px}.diagram{margin:23px 0 4px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.diagram svg{display:block;width:100%;height:auto}.callout{border-left:4px solid var(--teal);background:#f1fbfb;padding:13px 16px;border-radius:0 10px 10px 0;margin-top:20px}.table-wrap{overflow-x:auto;margin-top:16px}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;vertical-align:top;padding:12px 13px;border-bottom:1px solid var(--line)}th{background:var(--wash);color:var(--navy);font-size:12px;letter-spacing:.03em;text-transform:uppercase}td:first-child{font-weight:700;color:var(--navy);width:30%}.workflow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.step{border:1px solid var(--line);border-radius:11px;padding:14px;background:#fff}.step strong{display:block;color:var(--navy);font-size:13px}.step small{display:block;color:var(--muted);margin-top:4px}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px}.status-note{display:inline-flex;gap:7px;align-items:center;color:var(--amber);background:var(--amber-soft);padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}
-    @media(max-width:850px){.shell{display:block}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px}.nav{display:flex;overflow:auto;padding-bottom:2px}.nav a{flex:0 0 auto}.sidebar-note{display:none}main{padding:18px 12px 42px}.hero{border-radius:14px}.grid,.workflow{grid-template-columns:1fr}.section{border-radius:13px;padding:22px 17px}}
+    :root {
+      --ink: #243b53;
+      --navy: #102a43;
+      --muted: #52677b;
+      --line: #d7e0e9;
+      --surface: #f5f8fb;
+      --teal: #116b64;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font: 16px/1.65 system-ui, -apple-system, sans-serif;
+    }
+    a { color: var(--teal); }
+    a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 18rem minmax(0, 1fr);
+      max-width: 85rem;
+      min-height: 100vh;
+      margin: auto;
+    }
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 1.4rem 1.15rem;
+      border-inline-end: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .outline-title { margin: 0 0 .85rem; color: var(--navy); font-size: 1rem; }
+    .outline { list-style: none; padding: 0; margin: 0; }
+    .outline li { margin: .13rem 0; }
+    .outline a, .outline .unavailable {
+      display: grid;
+      grid-template-columns: 1.6rem minmax(0, 1fr);
+      padding: .35rem .5rem;
+      border-radius: .35rem;
+      font-size: .88rem;
+      line-height: 1.45;
+    }
+    .outline a { text-decoration: none; font-weight: 650; }
+    .outline a:hover { background: #e5f2ef; text-decoration: underline; }
+    .outline .unavailable { color: var(--muted); }
+    .number { font-variant-numeric: tabular-nums; }
+    main { width: 100%; max-width: 63rem; margin: 0 auto; padding: 2.6rem clamp(1.25rem, 5vw, 4rem) 4rem; }
+    header, section { padding-bottom: 1.8rem; border-bottom: 1px solid var(--line); }
+    section { margin-top: 2rem; scroll-margin-top: 1.25rem; }
+    section:last-child { border-bottom: 0; }
+    h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+    h1 { margin: .35rem 0 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    h2 { margin: 0 0 .85rem; font-size: clamp(1.3rem, 2.7vw, 1.75rem); }
+    h3 { margin: 1.5rem 0 .6rem; font-size: 1.1rem; }
+    p { margin: .6rem 0; }
+    .doc-label { margin: 0; color: var(--muted); font-size: .88rem; }
+    .document-control { margin-top: 1.2rem; }
+    .document-control h2 { margin-bottom: .6rem; font-size: .95rem; }
+    .document-control dl { display: flex; flex-wrap: wrap; gap: .7rem 2rem; margin: 0; }
+    .document-control dt { font-size: .83rem; color: var(--muted); }
+    .document-control dd { margin: 0; font-size: .94rem; font-weight: 600; }
+    figure { margin: 0; }
+    .diagram {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: #fff;
+      text-align: center;
+    }
+    .flow, .impact { list-style: none; padding: 0; margin: 0; }
+    .flow { display: grid; justify-items: center; }
+    .flow li { width: min(100%, 29rem); }
+    .diagram-card {
+      padding: .65rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      background: var(--surface);
+      line-height: 1.5;
+    }
+    .diagram-card strong { display: block; color: var(--navy); }
+    .diagram .problem { border-color: #d8a4a0; background: #fff4f3; }
+    .diagram .outcome { width: min(100%, 29rem); margin: auto; border-color: #84bcb3; background: #edf8f5; }
+    .down { display: block; color: var(--teal); font-size: 1.15rem; line-height: 1.2; }
+    .impact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+    .impact > div { display: flex; flex-direction: column; }
+    .impact .diagram-card { flex: 1; }
+    .split, .join { display: block; margin: 0 auto; width: calc(50% + .325rem); height: .55rem; border: solid var(--teal); }
+    .split { border-width: 1px 1px 0; }
+    .join { border-width: 0 1px 1px; }
+    table { width: 100%; border-collapse: collapse; overflow-wrap: anywhere; }
+    th, td { padding: .63rem .65rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: var(--surface); color: var(--navy); }
+    tbody th { font-weight: 650; color: var(--navy); }
+    .alignment { margin-top: 1rem; }
+    @media (max-width: 48rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      aside { position: static; height: auto; border-inline-end: 0; border-bottom: 1px solid var(--line); }
+      .outline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; }
+      main { padding-top: 1.7rem; }
+    }
+    @media (max-width: 28rem) {
+      .outline { grid-template-columns: 1fr; }
+      .diagram { padding: .65rem; }
+      .diagram-card { padding: .5rem; }
+      th, td { padding: .5rem .35rem; }
+      table { font-size: .88rem; }
+    }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar" aria-label="BRD sections">
-      <div class="brand"><div class="mark">CC</div><div><strong>Call Center Hub</strong><span>External review site</span></div></div>
-      <div class="eyebrow">Master outline · 17 sections</div>
-      <nav class="nav">
-        <a class="done active" href="#s01"><span class="num">01</span>Background<span class="state"></span></a>
-        <a class="done" href="#s02"><span class="num">02</span>Business Problem<span class="state"></span></a>
-        <a class="done" href="#s03"><span class="num">03</span>Project Goal &amp; Objectives<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">04</span>Current Customer Journey<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">05</span>Current System Architecture<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">06</span>Current CDR Capabilities<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">07</span>Call Failure Scenarios<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">08</span>CDR Coverage &amp; Data Gap<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">09</span>Proposed Customer Journey<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">10</span>High-Level Solution Architecture<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">11</span>Scope &amp; System Responsibilities<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">12</span>Business Requirements<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">13</span>CDR Data Requirements – MPT<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">14</span>Business Rules – FRT<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">15</span>Acceptance Criteria<span class="state"></span></a>
-        <a class="done" href="#s16"><span class="num">16</span>Success Metrics<span class="state"></span></a>
-        <a class="locked" href="#scope"><span class="num">17</span>Open Questions &amp; Dependencies<span class="state"></span></a>
+  <div class="layout">
+    <aside>
+      <nav aria-labelledby="outline-title">
+        <h2 class="outline-title" id="outline-title" lang="en">Table of Contents</h2>
+        <ol class="outline">
+          <li><a href="#s01" lang="en"><span class="number">01</span> Background</a></li>
+          <li><a href="#s02" lang="en"><span class="number">02</span> Business Problem</a></li>
+          <li><a href="#s03" lang="en"><span class="number">03</span> Project Goal &amp; Business Objectives</a></li>
+          <li><span class="unavailable" lang="en"><span class="number">04</span> Current Customer Journey</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">05</span> Current System Architecture</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">06</span> Current CDR Capabilities</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">07</span> Call Failure Scenarios</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">08</span> CDR Coverage &amp; Data Gap Analysis</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">09</span> Proposed Customer Journey</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">10</span> High-Level Solution Architecture</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">11</span> Scope &amp; System Responsibilities</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">12</span> Business Requirements</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">13</span> CDR Data Requirements – MPT</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">14</span> Business Rules – FRT</span></li>
+          <li><span class="unavailable" lang="en"><span class="number">15</span> Acceptance Criteria</span></li>
+          <li><a href="#s16" lang="en"><span class="number">16</span> Success Metrics</a></li>
+          <li><span class="unavailable" lang="en"><span class="number">17</span> Open Questions &amp; Dependencies</span></li>
+        </ol>
       </nav>
-      <div class="sidebar-note"><b>Publication status</b><br>4/17 sections contain selected draft content. Other sections are intentionally not published.</div>
     </aside>
     <main>
-      <div class="content">
-        <header class="hero">
-          <div class="eyebrow" style="color:#9ce6e5">Business requirements review</div>
-          <h1>Inbound Call Failure<br>— SMS Fallback</h1>
-          <p>A focused external review site for the selected BRD content supporting Customer Service Continuity.</p>
-          <div class="hero-meta"><span class="pill">Draft v0.1</span><span class="pill">Review scope · 4 of 17 sections</span><span class="pill">Updated · 10 Dec 2026</span></div>
-        </header>
-
-        <section class="section" id="s01">
-          <div class="eyebrow">01 · Why</div><h2>Background</h2>
-          <p class="section-intro">Inbound Voice is one of the channels used to receive and support customer needs.</p>
-          <p>Customers may experience an issue that prevents a call from connecting or causes the call to be interrupted before the need is resolved. In that situation, the customer may need to call again or find another support channel, disrupting the interaction journey and creating a risk of losing the opportunity to serve the customer.</p>
-          <div class="callout">The proposed direction is to proactively send an SMS containing a Zalo chat link when a call encounters a failure, providing an alternative support channel and helping maintain continuity of service.</div>
-        </section>
-
-        <section class="section" id="s02">
-          <div class="eyebrow">02 · Why</div><h2>Business Problem</h2>
-          <p class="section-intro">The customer support journey may be disrupted when the Voice channel encounters a failure.</p>
-          <div class="diagram" role="img" aria-label="Problem and impact diagram showing customer need, inbound voice, call failure, journey disruption, customer impact and business impact">
-            <svg viewBox="0 0 1000 390" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f8c"/></marker></defs>
-              <rect width="1000" height="390" rx="12" fill="#fff"/>
-              <g font-family="Inter,Arial,sans-serif" text-anchor="middle"><text x="500" y="28" font-size="13" font-weight="700" fill="#627d98" letter-spacing="2">BUSINESS PROBLEM OVERVIEW · CUSTOMER SERVICE CONTINUITY</text>
-                <g fill="#f5f8fb" stroke="#9fb3c8" stroke-width="2"><rect x="40" y="78" width="200" height="76" rx="12"/><rect x="285" y="78" width="200" height="76" rx="12"/><rect x="530" y="78" width="200" height="76" rx="12"/><rect x="775" y="78" width="185" height="76" rx="12"/></g>
-                <g fill="#102a43" font-size="16" font-weight="700"><text x="140" y="108"><tspan x="140">Customer Need</tspan><tspan x="140" dy="23" font-size="13" font-weight="400">Customer needs support</tspan></text><text x="385" y="108"><tspan x="385">Inbound Voice</tspan><tspan x="385" dy="23" font-size="13" font-weight="400">Long Châu hotline</tspan></text><text x="630" y="108"><tspan x="630">Call Failure</tspan><tspan x="630" dy="23" font-size="13" font-weight="400">Connection or interaction issue</tspan></text><text x="867" y="108"><tspan x="867">Journey Disruption</tspan><tspan x="867" dy="23" font-size="13" font-weight="400">Support is interrupted</tspan></text></g>
-                <g stroke="#087f8c" stroke-width="2.5" marker-end="url(#arrow)"><path d="M240 116h42"/><path d="M485 116h42"/><path d="M730 116h37"/></g>
-                <g fill="#fff" stroke="#087f8c" stroke-width="2"><rect x="145" y="236" width="300" height="82" rx="12"/><rect x="555" y="236" width="300" height="82" rx="12"/></g>
-                <g fill="#102a43" font-size="15" font-weight="700"><text x="295" y="266"><tspan x="295">Customer Impact</tspan><tspan x="295" dy="23" font-size="13" font-weight="400">More effort to reconnect or find another channel</tspan></text><text x="705" y="266"><tspan x="705">Business Impact</tspan><tspan x="705" dy="23" font-size="13" font-weight="400">Risk of losing interaction and service opportunity</tspan></text></g>
-                <path d="M867 154v42H705v34M867 196H295v34" fill="none" stroke="#087f8c" stroke-width="2.5" marker-end="url(#arrow)"/>
-              </g>
-            </svg>
+      <header>
+        <p class="doc-label">Tài liệu yêu cầu nghiệp vụ</p>
+        <h1 lang="en">Inbound Call Failure &amp; SMS Fallback to Zalo</h1>
+        <div class="document-control">
+          <h2 lang="en">Document Control</h2>
+          <dl>
+            <div><dt>Phiên bản</dt><dd>v0.1</dd></div>
+            <div><dt>Đơn vị phụ trách tài liệu</dt><dd>Call Center Hub – FRT</dd></div>
+            <div><dt>Ngày cập nhật</dt><dd><time datetime="2026-12-10">10/12/2026</time></dd></div>
+          </dl>
+        </div>
+      </header>
+      <section id="s01">
+        <h2 lang="en">01. Background</h2>
+        <p>Hiện tại, hotline Inbound là một trong các kênh tiếp nhận và hỗ trợ nhu cầu của khách hàng.</p>
+        <p>Khách hàng có thể gặp sự cố khiến cuộc gọi không kết nối được hoặc bị gián đoạn trước khi nhu cầu được giải quyết.</p>
+        <p>Khi đó, khách hàng có thể phải chủ động gọi lại hoặc tìm kênh hỗ trợ khác. Việc này làm gián đoạn hành trình tương tác và phát sinh nguy cơ mất cơ hội phục vụ khách hàng.</p>
+        <p>Phương án đề xuất là chủ động gửi SMS chứa đường dẫn chat Zalo khi cuộc gọi gặp sự cố, nhằm cung cấp kênh hỗ trợ thay thế và duy trì tính liên tục trong quá trình phục vụ khách hàng.</p>
+      </section>
+      <section id="s02">
+        <h2 lang="en">02. Business Problem</h2>
+        <p>Hành trình hỗ trợ khách hàng có nguy cơ bị gián đoạn khi kênh Voice gặp sự cố.</p>
+        <figure aria-labelledby="problem-overview">
+          <figcaption><h3 id="problem-overview" lang="en">Business Problem Overview</h3></figcaption>
+          <div class="diagram">
+            <ol class="flow">
+              <li><div class="diagram-card"><strong>Nhu cầu của khách hàng</strong>Khách hàng phát sinh nhu cầu hỗ trợ</div><span class="down" aria-hidden="true">↓</span></li>
+              <li><div class="diagram-card"><strong>Kênh Inbound Voice</strong>Hotline Long Châu</div><span class="down" aria-hidden="true">↓</span></li>
+              <li><div class="diagram-card problem"><strong>Sự cố cuộc gọi</strong>Cuộc gọi không kết nối được hoặc gặp sự cố trong quá trình tương tác</div><span class="down" aria-hidden="true">↓</span></li>
+              <li><div class="diagram-card problem"><strong>Gián đoạn hành trình hỗ trợ</strong>Hành trình hỗ trợ khách hàng bị gián đoạn</div></li>
+            </ol>
+            <span class="down" aria-hidden="true">│</span>
+            <span class="split" aria-hidden="true"></span>
+            <div class="impact">
+              <div><span class="down" aria-hidden="true">↓</span><div class="diagram-card"><strong>Tác động đến khách hàng</strong>Tăng nỗ lực liên hệ lại hoặc tìm kiếm kênh hỗ trợ khác.</div></div>
+              <div><span class="down" aria-hidden="true">↓</span><div class="diagram-card"><strong>Tác động đến doanh nghiệp</strong>Nguy cơ mất tương tác và cơ hội tiếp tục phục vụ khách hàng.</div></div>
+            </div>
+            <span class="join" aria-hidden="true"></span>
+            <span class="down" aria-hidden="true">↓</span>
+            <div class="diagram-card outcome"><strong>Nhu cầu nghiệp vụ</strong>Cần duy trì tính liên tục trong hành trình phục vụ khách hàng.</div>
           </div>
-          <p><strong>Business need:</strong> maintain continuity in the customer service journey when the Voice channel does not complete the interaction.</p>
-        </section>
-
-        <section class="section" id="s03">
-          <div class="eyebrow">03 · Why</div><h2>Project Goal &amp; Business Objectives</h2>
-          <p class="section-intro"><strong>Customer Service Continuity</strong> — proactively provide an alternative interaction channel when a customer encounters an issue on Voice.</p>
-          <p>The proposed direction reuses available call data and integrates with FRT's SMS service, subject to validation of the relevant business and technical conditions.</p>
-          <div class="table-wrap"><table><thead><tr><th>Code</th><th>Objective</th><th>Business intent</th></tr></thead><tbody>
-            <tr><td>BO01</td><td>Customer Journey Continuity</td><td>Maintain continuity when Voice encounters a failure.</td></tr>
-            <tr><td>BO02</td><td>Customer Interaction Recovery</td><td>Increase the opportunity to continue supporting disrupted interactions.</td></tr>
-            <tr><td>BO03</td><td>Customer Effort Reduction</td><td>Reduce the need for customers to search for an alternative channel themselves.</td></tr>
-            <tr><td>BO04</td><td>Process Automation</td><td>Automate routing toward an alternative support channel.</td></tr>
-            <tr><td>BO05</td><td>Existing Capability Reuse</td><td>Reuse available CDR data and integration capabilities to avoid duplicate development.</td></tr>
-          </tbody></table></div>
-          <h3>Expected business value</h3><div class="grid"><div class="card"><b>Customer</b><span>An additional way to reach support when a call encounters an issue.</span></div><div class="card"><b>BU E-commerce</b><span>More opportunities to maintain engagement and serve customers.</span></div><div class="card"><b>Call Center Hub</b><span>Expanded use of call data for business enablement.</span></div><div class="card"><b>FRT</b><span>Reuse of shared platforms and services.</span></div></div>
-        </section>
-
-        <section class="section" id="s16">
-          <div class="eyebrow">16 · Validate</div><h2>Success Metrics</h2>
-          <p class="section-intro">The following measures indicate whether the fallback capability can detect, reach and recover disrupted customer interactions.</p>
-          <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Measurement purpose</th></tr></thead><tbody>
-            <tr><td>Call Failure Detection Coverage</td><td>Share of in-scope failed calls that can be identified.</td></tr>
-            <tr><td>Customer Identification Rate</td><td>Share of failed calls for which the customer's phone number can be identified.</td></tr>
-            <tr><td>SMS Trigger Rate</td><td>Share of eligible calls for which an SMS request is triggered.</td></tr>
-            <tr><td>SMS Delivery Rate</td><td>Share of SMS messages successfully delivered.</td></tr>
-            <tr><td>Zalo Conversion Rate</td><td>Share of customers who receive the SMS and continue through Zalo, where tracking is available.</td></tr>
-            <tr><td>Customer Interaction Recovery Rate</td><td>Share of disrupted customer interactions that continue through the alternative channel.</td></tr>
-          </tbody></table></div>
-          <div class="callout"><span class="status-note">Baseline &amp; target pending alignment</span><br>Baseline, target and measurement method require agreement with the relevant business stakeholders before formal acceptance.</div>
-        </section>
-
-        <section class="section" id="scope">
-          <div class="eyebrow">Publication boundary</div><h2>Review and update workflow</h2>
-          <p class="section-intro">The remaining 13 sections are intentionally withheld from this external site until their draft content is explicitly approved.</p>
-          <div class="workflow"><div class="step"><strong>01 · Explicit approval</strong><small>User confirms which draft content is approved for publication.</small></div><div class="step"><strong>02 · Update HTML</strong><small>Approved content is added to this standalone file and checked responsively.</small></div><div class="step"><strong>03 · Commit &amp; push</strong><small>User provides the GitHub organization/repository URL and confirms the push.</small></div></div>
-          <p class="callout"><strong>Deployment proposal:</strong> GitHub Pages deploys on push through the repository workflow. No repository, commit, push or publication is performed from this handoff. No raw CDR, internal documents or technical source files are included here.</p>
-        </section>
-        <div class="footer">External review draft · Content scope: 01, 02, 03 and 16 · No internal source documents published</div>
-      </div>
+        </figure>
+      </section>
+      <section id="s03">
+        <h2 lang="en">03. Project Goal &amp; Business Objectives</h2>
+        <p><strong lang="en">Customer Service Continuity.</strong> Đảm bảo tính liên tục trong hành trình phục vụ khách hàng bằng cách chủ động cung cấp kênh tương tác thay thế khi khách hàng gặp sự cố trên kênh Voice. Phương án đề xuất khai thác dữ liệu cuộc gọi hiện hữu và tích hợp với dịch vụ SMS của FRT.</p>
+        <h3 id="objectives" lang="en">Business Objectives</h3>
+        <table aria-labelledby="objectives">
+          <thead><tr><th scope="col">Mã</th><th scope="col">Mục tiêu</th><th scope="col">Mô tả</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">BO01</th><td lang="en">Customer Journey Continuity</td><td>Duy trì tính liên tục trong hành trình tương tác khi kênh Voice gặp sự cố.</td></tr>
+            <tr><th scope="row">BO02</th><td lang="en">Customer Interaction Recovery</td><td>Tăng cơ hội tiếp tục phục vụ những khách hàng có tương tác bị gián đoạn.</td></tr>
+            <tr><th scope="row">BO03</th><td lang="en">Customer Effort Reduction</td><td>Giảm thao tác chủ động tìm kiếm kênh hỗ trợ thay thế của khách hàng.</td></tr>
+            <tr><th scope="row">BO04</th><td lang="en">Process Automation</td><td>Tự động hóa quy trình điều hướng khách hàng sang kênh hỗ trợ thay thế.</td></tr>
+            <tr><th scope="row">BO05</th><td lang="en">Existing Capability Reuse</td><td>Tận dụng dữ liệu CDR và kiến trúc tích hợp hiện hữu để hạn chế phát triển trùng lặp.</td></tr>
+          </tbody>
+        </table>
+        <h3 id="business-value" lang="en">Expected Business Value</h3>
+        <table aria-labelledby="business-value">
+          <thead><tr><th scope="col">Bên liên quan</th><th scope="col">Giá trị kỳ vọng</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Khách hàng</th><td>Có thêm phương thức tiếp cận hỗ trợ khi cuộc gọi gặp sự cố.</td></tr>
+            <tr><th scope="row">BU E-commerce</th><td>Tăng cơ hội duy trì tương tác và phục vụ khách hàng.</td></tr>
+            <tr><th scope="row">Call Center Hub</th><td>Mở rộng khả năng khai thác dữ liệu CDR phục vụ nghiệp vụ.</td></tr>
+            <tr><th scope="row">FRT</th><td>Tận dụng các nền tảng và dịch vụ dùng chung hiện hữu.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="s16" aria-labelledby="metrics">
+        <h2 id="metrics" lang="en">16. Success Metrics</h2>
+        <table aria-labelledby="metrics">
+          <thead><tr><th scope="col">Chỉ số</th><th scope="col">Mục đích đo lường</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" lang="en">Call Failure Detection Coverage</th><td>Tỷ lệ cuộc gọi lỗi thuộc phạm vi xác định có thể được nhận diện.</td></tr>
+            <tr><th scope="row" lang="en">Customer Identification Rate</th><td>Tỷ lệ cuộc gọi lỗi xác định được số điện thoại khách hàng.</td></tr>
+            <tr><th scope="row" lang="en">SMS Trigger Rate</th><td>Tỷ lệ cuộc gọi đủ điều kiện được kích hoạt yêu cầu gửi SMS.</td></tr>
+            <tr><th scope="row" lang="en">SMS Delivery Rate</th><td>Tỷ lệ SMS được chuyển phát thành công.</td></tr>
+            <tr><th scope="row" lang="en">Zalo Conversion Rate</th><td>Tỷ lệ khách hàng nhận SMS chuyển sang tương tác qua Zalo, nếu có khả năng tracking.</td></tr>
+            <tr><th scope="row" lang="en">Customer Interaction Recovery Rate</th><td>Tỷ lệ khách hàng có tương tác bị gián đoạn được tiếp tục hỗ trợ qua kênh thay thế.</td></tr>
+          </tbody>
+        </table>
+        <p class="alignment">Baseline, target và phương pháp đo lường đang chờ thống nhất với BU.</p>
+      </section>
     </main>
   </div>
 </body>
