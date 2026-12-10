@@ -3,150 +3,277 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tài liệu yêu cầu nghiệp vụ cho Inbound Call Failure &amp; SMS Fallback to Zalo.">
   <title>Inbound Call Failure &amp; SMS Fallback to Zalo | BRD</title>
   <style>
     :root {
-      --ink: #243b53;
-      --navy: #102a43;
-      --muted: #52677b;
-      --line: #d7e0e9;
-      --surface: #f5f8fb;
-      --teal: #116b64;
+      color-scheme: light;
+      --navy: #14263c;
+      --slate: #34465a;
+      --muted: #526579;
+      --teal: #00675f;
+      --tint: #eaf5f2;
+      --rule: #d7e0e7;
+      --paper: #fff;
+      --soft: #f5f8fa;
+      --rail: 14.25rem;
+      --gutter: clamp(1.1rem, 4vw, 3rem);
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      color: var(--ink);
-      background: #fff;
-      font: 16px/1.65 system-ui, -apple-system, sans-serif;
+      background: var(--paper);
+      color: var(--slate);
+      font: 1rem/1.7 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
     a { color: var(--teal); }
-    a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-    .layout {
-      display: grid;
-      grid-template-columns: 18rem minmax(0, 1fr);
-      max-width: 85rem;
-      min-height: 100vh;
-      margin: auto;
+    a:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+    h1, h2, h3 { margin: 0; color: var(--navy); line-height: 1.25; }
+    p { margin: 0 0 1em; }
+    strong { color: var(--navy); }
+    .skip {
+      position: fixed;
+      z-index: 5;
+      top: .5rem;
+      left: .5rem;
+      padding: .55rem .85rem;
+      background: var(--paper);
+      transform: translateY(-180%);
     }
-    aside {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-      padding: 1.4rem 1.15rem;
-      border-inline-end: 1px solid var(--line);
-      background: var(--surface);
+    .skip:focus { transform: none; }
+
+    .masthead {
+      border-top: 4px solid var(--teal);
+      border-bottom: 1px solid var(--rule);
     }
-    .outline-title { margin: 0 0 .85rem; color: var(--navy); font-size: 1rem; }
-    .outline { list-style: none; padding: 0; margin: 0; }
-    .outline li { margin: .13rem 0; }
-    .outline a, .outline .unavailable {
-      display: grid;
-      grid-template-columns: 1.6rem minmax(0, 1fr);
-      padding: .35rem .5rem;
-      border-radius: .35rem;
+    .masthead-inner {
+      max-width: 78rem;
+      margin-inline: auto;
+      padding: .92rem var(--gutter);
+      color: var(--navy);
       font-size: .88rem;
+      font-weight: 650;
+    }
+    .document {
+      display: grid;
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(2rem, 5.5vw, 5rem);
+      max-width: 78rem;
+      margin-inline: auto;
+      padding: 3.25rem var(--gutter) 5rem;
+    }
+    .sidebar {
+      position: sticky;
+      top: 2rem;
+      max-height: calc(100dvh - 4rem);
+      overflow-y: auto;
+      border-inline-end: 1px solid var(--rule);
+      padding-inline-end: 1rem;
+      background: var(--paper);
+    }
+    .sidebar h2 {
+      margin-bottom: .85rem;
+      padding-inline-start: .7rem;
+      font-size: .94rem;
+      font-weight: 750;
+    }
+    .sidebar ul { list-style: none; margin: 0; padding: 0; }
+    .sidebar a {
+      display: grid;
+      grid-template-columns: 1.65rem 1fr;
+      align-items: baseline;
+      gap: .35rem;
+      padding: .64rem .55rem;
+      border-inline-start: 3px solid transparent;
+      color: var(--slate);
+      font-size: .9rem;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+    .sidebar a:hover { background: var(--soft); color: var(--navy); }
+    .sidebar a[aria-current="location"] {
+      border-inline-start-color: var(--teal);
+      background: var(--tint);
+      color: var(--teal);
+      font-weight: 700;
+    }
+    .ordinal { font-variant-numeric: tabular-nums; }
+
+    main { min-width: 0; max-width: 53rem; }
+    .document-type {
+      margin: 0 0 .65rem;
+      color: var(--teal);
+      font-size: .85rem;
+      font-weight: 650;
+    }
+    h1 {
+      max-width: 25ch;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      font-weight: 720;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    .control {
+      margin-top: 1.65rem;
+      border-block: 1px solid var(--rule);
+      padding: .95rem 0 1.05rem;
+    }
+    .control h2 { margin-bottom: .55rem; font-size: .93rem; }
+    .control dl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem 2.15rem;
+      margin: 0;
+    }
+    .control dt { font-size: .875rem; color: var(--muted); }
+    .control dd { margin: 0; color: var(--navy); font-size: .95rem; font-weight: 650; }
+    section { margin-top: 2.55rem; scroll-margin-top: 1.55rem; }
+    section + section { border-top: 1px solid var(--rule); padding-top: 2rem; }
+    section h2 { margin-bottom: .95rem; font-size: clamp(1.45rem, 2.4vw, 1.95rem); letter-spacing: -.018em; }
+    .section-number { margin-inline-end: .24em; color: var(--teal); font-variant-numeric: tabular-nums; }
+    section h3 { margin: 1.35rem 0 .65rem; font-size: 1.12rem; }
+    section p { max-width: 70ch; }
+
+    figure { margin: 1.35rem 0 0; }
+    figure h3 { margin: 0 0 .6rem; }
+    .diagram {
+      --wire: #647e90;
+      display: grid;
+      justify-items: center;
+      padding: 1.1rem;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      text-align: center;
+      font-size: .91rem;
       line-height: 1.45;
     }
-    .outline a { text-decoration: none; font-weight: 650; }
-    .outline a:hover { background: #e5f2ef; text-decoration: underline; }
-    .outline .unavailable { color: var(--muted); }
-    .number { font-variant-numeric: tabular-nums; }
-    main { width: 100%; max-width: 63rem; margin: 0 auto; padding: 2.6rem clamp(1.25rem, 5vw, 4rem) 4rem; }
-    header, section { padding-bottom: 1.8rem; border-bottom: 1px solid var(--line); }
-    section { margin-top: 2rem; scroll-margin-top: 1.25rem; }
-    section:last-child { border-bottom: 0; }
-    h1, h2, h3 { color: var(--navy); line-height: 1.25; }
-    h1 { margin: .35rem 0 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
-    h2 { margin: 0 0 .85rem; font-size: clamp(1.3rem, 2.7vw, 1.75rem); }
-    h3 { margin: 1.5rem 0 .6rem; font-size: 1.1rem; }
-    p { margin: .6rem 0; }
-    .doc-label { margin: 0; color: var(--muted); font-size: .88rem; }
-    .document-control { margin-top: 1.2rem; }
-    .document-control h2 { margin-bottom: .6rem; font-size: .95rem; }
-    .document-control dl { display: flex; flex-wrap: wrap; gap: .7rem 2rem; margin: 0; }
-    .document-control dt { font-size: .83rem; color: var(--muted); }
-    .document-control dd { margin: 0; font-size: .94rem; font-weight: 600; }
-    figure { margin: 0; }
-    .diagram {
-      padding: 1rem;
-      border: 1px solid var(--line);
-      border-radius: .65rem;
-      background: #fff;
-      text-align: center;
+    .steps, .impacts { list-style: none; margin: 0; padding: 0; }
+    .steps { display: grid; width: min(100%, 30rem); gap: 1.1rem; }
+    .node {
+      padding: .55rem .6rem;
+      border: 1px solid #bfccd6;
+      border-radius: .25rem;
+      background: var(--soft);
+      position: relative;
     }
-    .flow, .impact { list-style: none; padding: 0; margin: 0; }
-    .flow { display: grid; justify-items: center; }
-    .flow li { width: min(100%, 29rem); }
-    .diagram-card {
-      padding: .65rem .75rem;
-      border: 1px solid var(--line);
-      border-radius: .4rem;
-      background: var(--surface);
-      line-height: 1.5;
+    .node strong { display: block; margin-bottom: .15rem; }
+    .failure { border-color: #bd8d85; background: #fcf3f1; }
+    .steps .node + .node::before {
+      content: "↓";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--wire);
+      line-height: 1.1rem;
     }
-    .diagram-card strong { display: block; color: var(--navy); }
-    .diagram .problem { border-color: #d8a4a0; background: #fff4f3; }
-    .diagram .outcome { width: min(100%, 29rem); margin: auto; border-color: #84bcb3; background: #edf8f5; }
-    .down { display: block; color: var(--teal); font-size: 1.15rem; line-height: 1.2; }
-    .impact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
-    .impact > div { display: flex; flex-direction: column; }
-    .impact .diagram-card { flex: 1; }
-    .split, .join { display: block; margin: 0 auto; width: calc(50% + .325rem); height: .55rem; border: solid var(--teal); }
-    .split { border-width: 1px 1px 0; }
-    .join { border-width: 0 1px 1px; }
-    table { width: 100%; border-collapse: collapse; overflow-wrap: anywhere; }
-    th, td { padding: .63rem .65rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-    thead th { background: var(--surface); color: var(--navy); }
-    tbody th { font-weight: 650; color: var(--navy); }
-    .alignment { margin-top: 1rem; }
-    @media (max-width: 48rem) {
-      .layout { grid-template-columns: minmax(0, 1fr); }
-      aside { position: static; height: auto; border-inline-end: 0; border-bottom: 1px solid var(--line); }
-      .outline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; }
-      main { padding-top: 1.7rem; }
+    .fork, .merge { position: relative; width: min(calc(50% + .3rem), 16rem); height: 1.65rem; }
+    .fork::before, .merge::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 50%;
+      height: .65rem;
+      border-inline-start: 1px solid var(--wire);
     }
-    @media (max-width: 28rem) {
-      .outline { grid-template-columns: 1fr; }
+    .fork::before { top: 0; }
+    .merge::after { bottom: 0; }
+    .fork::after, .merge::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      height: 1rem;
+      border: 1px solid var(--wire);
+    }
+    .fork::after { bottom: 0; border-bottom: 0; }
+    .merge::before { top: 0; border-top: 0; }
+    .impacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 31.4rem); gap: .6rem; }
+    .outcome { width: min(100%, 30rem); border-color: #8cb8b0; background: var(--tint); }
+
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; line-height: 1.5; font-size: .94rem; }
+    th, td { overflow-wrap: anywhere; padding: .65rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+    thead th { border-top: 1px solid var(--rule); background: var(--soft); color: var(--navy); font-weight: 700; }
+    tbody th { color: var(--navy); font-weight: 650; }
+    .name-column { width: 36%; }
+    .code-column { width: 4.4rem; }
+    .alignment { margin-top: .9rem; }
+
+    @media screen and (max-width: 51rem) {
+      .document { display: block; padding-top: 0; }
+      .sidebar {
+        z-index: 2;
+        top: 0;
+        max-height: none;
+        overflow: visible;
+        margin-inline: calc(-1 * var(--gutter));
+        padding: .35rem var(--gutter) .3rem;
+        border: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .sidebar h2 { margin: 0; padding: .15rem 0; }
+      .sidebar ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem; }
+      .sidebar a {
+        height: 100%;
+        padding: .38rem .44rem;
+        grid-template-columns: 1.32rem minmax(0, 1fr);
+        font-size: .875rem;
+      }
+      main { margin: 1.55rem auto 0; }
+      section { scroll-margin-top: calc(var(--sidebar-height, 8rem) + .75rem); }
+    }
+    @media screen and (max-width: 27rem) {
       .diagram { padding: .65rem; }
-      .diagram-card { padding: .5rem; }
-      th, td { padding: .5rem .35rem; }
-      table { font-size: .88rem; }
+      .node { padding-inline: .35rem; }
+      table { font-size: .87rem; }
+      th, td { padding: .55rem .36rem; }
+      .code-column { width: 3.12rem; }
+    }
+    @page { size: A4; margin: 15mm 16mm; }
+    @media print {
+      :root { --navy: #15191d; --slate: #202427; --teal: #283435; --rule: #a8afb3; }
+      body { font-size: 10.5pt; line-height: 1.45; }
+      .skip, .sidebar { display: none; }
+      .masthead { border-top: 0; }
+      .masthead-inner, .document { display: block; max-width: none; padding: 0; }
+      .masthead-inner { padding-bottom: 2mm; }
+      main { max-width: none; padding-top: 5mm; }
+      h1 { max-width: none; font-size: 21pt; }
+      .control { margin-top: 4mm; padding: 2mm 0; }
+      section { margin-top: 5mm; }
+      section + section { padding-top: 4mm; }
+      section h2 { font-size: 15pt; }
+      h1, h2, h3, figcaption { break-after: avoid; }
+      .control, .diagram, tr { break-inside: avoid; }
+      table { font-size: 9.5pt; }
+      thead { display: table-header-group; }
+      th, td { padding: 2mm; }
+      .diagram { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-  <div class="layout">
-    <aside>
-      <nav aria-labelledby="outline-title">
-        <h2 class="outline-title" id="outline-title" lang="en">Table of Contents</h2>
-        <ol class="outline">
-          <li><a href="#s01" lang="en"><span class="number">01</span> Background</a></li>
-          <li><a href="#s02" lang="en"><span class="number">02</span> Business Problem</a></li>
-          <li><a href="#s03" lang="en"><span class="number">03</span> Project Goal &amp; Business Objectives</a></li>
-          <li><span class="unavailable" lang="en"><span class="number">04</span> Current Customer Journey</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">05</span> Current System Architecture</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">06</span> Current CDR Capabilities</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">07</span> Call Failure Scenarios</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">08</span> CDR Coverage &amp; Data Gap Analysis</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">09</span> Proposed Customer Journey</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">10</span> High-Level Solution Architecture</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">11</span> Scope &amp; System Responsibilities</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">12</span> Business Requirements</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">13</span> CDR Data Requirements – MPT</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">14</span> Business Rules – FRT</span></li>
-          <li><span class="unavailable" lang="en"><span class="number">15</span> Acceptance Criteria</span></li>
-          <li><a href="#s16" lang="en"><span class="number">16</span> Success Metrics</a></li>
-          <li><span class="unavailable" lang="en"><span class="number">17</span> Open Questions &amp; Dependencies</span></li>
-        </ol>
+  <a class="skip" href="#document-body">Đến nội dung tài liệu</a>
+  <header class="masthead">
+    <div class="masthead-inner">Call Center Hub – FRT</div>
+  </header>
+  <div class="document">
+    <aside class="sidebar">
+      <nav aria-labelledby="toc-heading" lang="en">
+        <h2 id="toc-heading">Table of Contents</h2>
+        <ul>
+          <li><a href="#s01" aria-current="location"><span class="ordinal">01</span> Background</a></li>
+          <li><a href="#s02"><span class="ordinal">02</span> Business Problem</a></li>
+          <li><a href="#s03"><span class="ordinal">03</span> Project Goal &amp; Business Objectives</a></li>
+          <li><a href="#s16"><span class="ordinal">16</span> Success Metrics</a></li>
+        </ul>
       </nav>
     </aside>
-    <main>
+    <main id="document-body" tabindex="-1">
       <header>
-        <p class="doc-label">Tài liệu yêu cầu nghiệp vụ</p>
+        <p class="document-type">Tài liệu yêu cầu nghiệp vụ</p>
         <h1 lang="en">Inbound Call Failure &amp; SMS Fallback to Zalo</h1>
-        <div class="document-control">
+        <div class="control">
           <h2 lang="en">Document Control</h2>
           <dl>
             <div><dt>Phiên bản</dt><dd>v0.1</dd></div>
@@ -155,42 +282,44 @@
           </dl>
         </div>
       </header>
+
       <section id="s01">
-        <h2 lang="en">01. Background</h2>
+        <h2 lang="en"><span class="section-number">01.</span> Background</h2>
         <p>Hiện tại, hotline Inbound là một trong các kênh tiếp nhận và hỗ trợ nhu cầu của khách hàng.</p>
         <p>Khách hàng có thể gặp sự cố khiến cuộc gọi không kết nối được hoặc bị gián đoạn trước khi nhu cầu được giải quyết.</p>
         <p>Khi đó, khách hàng có thể phải chủ động gọi lại hoặc tìm kênh hỗ trợ khác. Việc này làm gián đoạn hành trình tương tác và phát sinh nguy cơ mất cơ hội phục vụ khách hàng.</p>
         <p>Phương án đề xuất là chủ động gửi SMS chứa đường dẫn chat Zalo khi cuộc gọi gặp sự cố, nhằm cung cấp kênh hỗ trợ thay thế và duy trì tính liên tục trong quá trình phục vụ khách hàng.</p>
       </section>
+
       <section id="s02">
-        <h2 lang="en">02. Business Problem</h2>
+        <h2 lang="en"><span class="section-number">02.</span> Business Problem</h2>
         <p>Hành trình hỗ trợ khách hàng có nguy cơ bị gián đoạn khi kênh Voice gặp sự cố.</p>
         <figure aria-labelledby="problem-overview">
           <figcaption><h3 id="problem-overview" lang="en">Business Problem Overview</h3></figcaption>
           <div class="diagram">
-            <ol class="flow">
-              <li><div class="diagram-card"><strong>Nhu cầu của khách hàng</strong>Khách hàng phát sinh nhu cầu hỗ trợ</div><span class="down" aria-hidden="true">↓</span></li>
-              <li><div class="diagram-card"><strong>Kênh Inbound Voice</strong>Hotline Long Châu</div><span class="down" aria-hidden="true">↓</span></li>
-              <li><div class="diagram-card problem"><strong>Sự cố cuộc gọi</strong>Cuộc gọi không kết nối được hoặc gặp sự cố trong quá trình tương tác</div><span class="down" aria-hidden="true">↓</span></li>
-              <li><div class="diagram-card problem"><strong>Gián đoạn hành trình hỗ trợ</strong>Hành trình hỗ trợ khách hàng bị gián đoạn</div></li>
+            <ol class="steps" role="list">
+              <li class="node"><strong>Nhu cầu của khách hàng</strong>Khách hàng phát sinh nhu cầu hỗ trợ</li>
+              <li class="node"><strong>Kênh Inbound Voice</strong>Hotline Long Châu</li>
+              <li class="node failure"><strong>Sự cố cuộc gọi</strong>Cuộc gọi không kết nối được hoặc gặp sự cố trong quá trình tương tác</li>
+              <li class="node failure"><strong>Gián đoạn hành trình hỗ trợ</strong>Hành trình hỗ trợ khách hàng bị gián đoạn</li>
             </ol>
-            <span class="down" aria-hidden="true">│</span>
-            <span class="split" aria-hidden="true"></span>
-            <div class="impact">
-              <div><span class="down" aria-hidden="true">↓</span><div class="diagram-card"><strong>Tác động đến khách hàng</strong>Tăng nỗ lực liên hệ lại hoặc tìm kiếm kênh hỗ trợ khác.</div></div>
-              <div><span class="down" aria-hidden="true">↓</span><div class="diagram-card"><strong>Tác động đến doanh nghiệp</strong>Nguy cơ mất tương tác và cơ hội tiếp tục phục vụ khách hàng.</div></div>
-            </div>
-            <span class="join" aria-hidden="true"></span>
-            <span class="down" aria-hidden="true">↓</span>
-            <div class="diagram-card outcome"><strong>Nhu cầu nghiệp vụ</strong>Cần duy trì tính liên tục trong hành trình phục vụ khách hàng.</div>
+            <div class="fork" aria-hidden="true"></div>
+            <ul class="impacts" role="list">
+              <li class="node"><strong>Tác động đến khách hàng</strong>Tăng nỗ lực liên hệ lại hoặc tìm kiếm kênh hỗ trợ khác.</li>
+              <li class="node"><strong>Tác động đến doanh nghiệp</strong>Nguy cơ mất tương tác và cơ hội tiếp tục phục vụ khách hàng.</li>
+            </ul>
+            <div class="merge" aria-hidden="true"></div>
+            <div class="node outcome"><strong>Nhu cầu nghiệp vụ</strong>Cần duy trì tính liên tục trong hành trình phục vụ khách hàng.</div>
           </div>
         </figure>
       </section>
+
       <section id="s03">
-        <h2 lang="en">03. Project Goal &amp; Business Objectives</h2>
+        <h2 lang="en"><span class="section-number">03.</span> Project Goal &amp; Business Objectives</h2>
         <p><strong lang="en">Customer Service Continuity.</strong> Đảm bảo tính liên tục trong hành trình phục vụ khách hàng bằng cách chủ động cung cấp kênh tương tác thay thế khi khách hàng gặp sự cố trên kênh Voice. Phương án đề xuất khai thác dữ liệu cuộc gọi hiện hữu và tích hợp với dịch vụ SMS của FRT.</p>
-        <h3 id="objectives" lang="en">Business Objectives</h3>
-        <table aria-labelledby="objectives">
+        <h3 id="business-objectives" lang="en">Business Objectives</h3>
+        <table aria-labelledby="business-objectives">
+          <colgroup><col class="code-column"><col class="name-column"><col></colgroup>
           <thead><tr><th scope="col">Mã</th><th scope="col">Mục tiêu</th><th scope="col">Mô tả</th></tr></thead>
           <tbody>
             <tr><th scope="row">BO01</th><td lang="en">Customer Journey Continuity</td><td>Duy trì tính liên tục trong hành trình tương tác khi kênh Voice gặp sự cố.</td></tr>
@@ -202,6 +331,7 @@
         </table>
         <h3 id="business-value" lang="en">Expected Business Value</h3>
         <table aria-labelledby="business-value">
+          <colgroup><col class="name-column"><col></colgroup>
           <thead><tr><th scope="col">Bên liên quan</th><th scope="col">Giá trị kỳ vọng</th></tr></thead>
           <tbody>
             <tr><th scope="row">Khách hàng</th><td>Có thêm phương thức tiếp cận hỗ trợ khi cuộc gọi gặp sự cố.</td></tr>
@@ -211,9 +341,11 @@
           </tbody>
         </table>
       </section>
-      <section id="s16" aria-labelledby="metrics">
-        <h2 id="metrics" lang="en">16. Success Metrics</h2>
-        <table aria-labelledby="metrics">
+
+      <section id="s16">
+        <h2 id="success-metrics" lang="en"><span class="section-number">16.</span> Success Metrics</h2>
+        <table aria-labelledby="success-metrics">
+          <colgroup><col class="name-column"><col></colgroup>
           <thead><tr><th scope="col">Chỉ số</th><th scope="col">Mục đích đo lường</th></tr></thead>
           <tbody>
             <tr><th scope="row" lang="en">Call Failure Detection Coverage</th><td>Tỷ lệ cuộc gọi lỗi thuộc phạm vi xác định có thể được nhận diện.</td></tr>
@@ -228,5 +360,45 @@
       </section>
     </main>
   </div>
+  <script>
+    const nav = document.querySelector(".sidebar");
+    const links = Array.from(nav.querySelectorAll("a[href^='#']"));
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    let current = links[0];
+    let queued = false;
+
+    function measureSidebar() {
+      document.documentElement.style.setProperty("--sidebar-height", nav.offsetHeight + "px");
+      updateOnFrame();
+    }
+
+    function updateCurrentSection() {
+      queued = false;
+      const scrollMargin = parseFloat(getComputedStyle(sections[0]).scrollMarginTop);
+      const readingLine = Math.max(scrollMargin + 2, 64);
+      const reachedBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let activeIndex = 0;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= readingLine) activeIndex = index;
+      });
+      const next = links[reachedBottom ? links.length - 1 : activeIndex];
+      if (current === next) return;
+      current.removeAttribute("aria-current");
+      next.setAttribute("aria-current", "location");
+      current = next;
+    }
+
+    function updateOnFrame() {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(updateCurrentSection);
+      }
+    }
+    window.addEventListener("scroll", updateOnFrame, { passive: true });
+    window.addEventListener("resize", measureSidebar);
+    window.addEventListener("hashchange", updateOnFrame);
+    window.addEventListener("pageshow", updateOnFrame);
+    measureSidebar();
+  </script>
 </body>
 </html>
