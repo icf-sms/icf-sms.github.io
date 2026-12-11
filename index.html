@@ -198,6 +198,96 @@
     .name-column { width: 36%; }
     .code-column { width: 4.4rem; }
     .alignment { margin-top: .9rem; }
+    .table-scroll { overflow-x: auto; }
+    .table-scroll:focus-visible, .matrix-actions button:focus-visible, .sms-choice select:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: -2px;
+    }
+    .status-reference { min-width: 31rem; }
+    .mapping-frame { min-width: 34rem; }
+    .reference-code { width: 24%; }
+    .scenario-code { width: 4.2rem; }
+    .scenario-choice { width: 8.7rem; }
+    .sms-choice select, .matrix-actions button {
+      max-width: 100%;
+      min-height: 2.35rem;
+      padding: .28rem .37rem;
+      border: 1px solid var(--rule);
+      border-radius: .25rem;
+      background: var(--paper);
+      color: var(--navy);
+      font: inherit;
+    }
+    .sms-choice select { width: 100%; }
+    .matrix-actions:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: .85rem;
+    }
+    .matrix-actions button { cursor: pointer; padding-inline: .65rem; }
+    .matrix-actions button:hover { background: var(--tint); }
+    .matrix-message { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+    .matrix-message:empty, .print-choice { display: none; }
+
+    section h4, section h5 { color: var(--navy); line-height: 1.35; }
+    section h4 { margin: 1.45rem 0 .65rem; font-size: 1.04rem; }
+    section h5 { margin: 1.2rem 0 .55rem; font-size: .98rem; }
+    .elicitation-table { min-width: 25rem; }
+    .elicitation-table.wide-table { min-width: 39rem; }
+    #coverage { min-width: 52rem; }
+    @media print { #coverage { min-width: 0; } .custom-scenario-form { display: none; } }
+    .elicitation-table th:first-child { width: 7rem; }
+    #s12 .decision-cell { width: 8.5rem; }
+    .table-scroll + .table-scroll { margin-top: .85rem; }
+    .table-scroll + p { margin-top: .65rem; }
+    .template-fields label { display: grid; gap: .2rem; margin-bottom: .55rem; color: var(--navy); font-weight: 650; }
+    .template-fields input, .template-fields textarea, .template-fields select,
+    .decision-cell select, .note-cell textarea {
+      width: 100%;
+      min-height: 2.3rem;
+      padding: .35rem .45rem;
+      border-radius: .25rem;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--navy);
+      font: inherit;
+      font-weight: 400;
+    }
+    .template-fields textarea, .note-cell textarea { resize: vertical; }
+    .sms-preview:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      align-items: start;
+      margin: .8rem 0 1.2rem;
+    }
+    .sms-device {
+      padding: .8rem;
+      border: 1px solid var(--rule);
+      border-radius: .85rem;
+      font-size: .9rem;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    .sms-device-title { border-bottom: 1px solid var(--rule); padding-bottom: .4rem; font-weight: 650; color: var(--navy); }
+    .sms-preview-brand { margin: .5rem 0; color: var(--teal); font-weight: 650; }
+    .custom-scenario-form { margin: 1rem 0; max-width: 34rem; }
+    #sms-preview-body { padding: .6rem; border-radius: .55rem; background: var(--tint); white-space: pre-wrap; }
+    .reset-dialog { width: min(26rem, calc(100% - 2rem)); border: 1px solid var(--rule); padding: 1.2rem; color: var(--navy); }
+    .reset-dialog::backdrop { background: rgb(20 38 60 / 30%); }
+    .reset-dialog h3 { margin: 0 0 .6rem; }
+    @media screen and (max-width: 42rem) {
+      .sms-preview:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+      #s12 .table-scroll { margin-bottom: .6rem; }
+      .sidebar { max-height: 43dvh; overflow-y: auto; }
+    }
+    @media print {
+      .elicitation-table.wide-table, .elicitation-table { min-width: 0; }
+      .decision-cell select, .note-cell textarea, .template-fields { display: none; }
+      .sms-preview:not([hidden]) { display: block; break-inside: avoid; }
+      .print-choice { white-space: pre-wrap; }
+    }
 
     @media screen and (max-width: 51rem) {
       .document { display: block; padding-top: 0; }
@@ -228,12 +318,18 @@
       table { font-size: .87rem; }
       th, td { padding: .55rem .36rem; }
       .code-column { width: 3.12rem; }
+      .scenario-code { width: 3.25rem; }
+      .scenario-choice { width: 7.05rem; }
     }
     @page { size: A4; margin: 15mm 16mm; }
     @media print {
       :root { --navy: #15191d; --slate: #202427; --teal: #283435; --rule: #a8afb3; }
       body { font-size: 10.5pt; line-height: 1.45; }
       .skip, .sidebar { display: none; }
+      .matrix-actions:not([hidden]), .matrix-message, .sms-choice select { display: none; }
+      .print-choice { display: inline; }
+      .table-scroll { overflow: visible; }
+      .status-reference, .mapping-frame { min-width: 0; }
       .masthead { border-top: 0; }
       .masthead-inner, .document { display: block; max-width: none; padding: 0; }
       .masthead-inner { padding-bottom: 2mm; }
@@ -265,6 +361,10 @@
           <li><a href="#s01" aria-current="location"><span class="ordinal">01</span> Background</a></li>
           <li><a href="#s02"><span class="ordinal">02</span> Business Problem</a></li>
           <li><a href="#s03"><span class="ordinal">03</span> Project Goal &amp; Business Objectives</a></li>
+          <li><a href="#s06"><span class="ordinal">06</span> Current CDR Capabilities</a></li>
+          <li><a href="#s07"><span class="ordinal">07</span> Call Failure Scenarios</a></li>
+          <li><a href="#s08"><span class="ordinal">08</span> CDR Coverage &amp; Data Gap Analysis</a></li>
+          <li><a href="#s12"><span class="ordinal">12</span> Business Requirements</a></li>
           <li><a href="#s16"><span class="ordinal">16</span> Success Metrics</a></li>
         </ul>
       </nav>
@@ -342,6 +442,234 @@
         </table>
       </section>
 
+      <section id="s06" aria-labelledby="s06-heading">
+        <h2 id="s06-heading" lang="en"><span class="section-number">06.</span> Current CDR Capabilities</h2>
+        <p><strong>Proposed · Pending Confirmation</strong></p>
+<h3 lang="en">Overview</h3>
+<p>Tài liệu Webhook của MPT mô tả event <code>cdr_event</code> dùng để cung cấp dữ liệu cuộc gọi cho Call Center Hub. Trường <code>call_status</code> là một đầu vào để đánh giá khả năng nhận diện các tình huống cần hỗ trợ thay thế.</p>
+<h3 lang="en">Current Call Status</h3>
+<div class="table-scroll" role="region" aria-label="Call Status, Ý nghĩa sơ bộ, Điều kiện phát sinh" tabindex="0"><table id="call-status" class="elicitation-table">
+  <thead><tr><th scope="col">Call Status</th><th scope="col">Ý nghĩa sơ bộ</th><th scope="col">Điều kiện phát sinh</th></tr></thead>
+  <tbody><tr><th scope="row">HANDLED</th><td>Cuộc gọi được xử lý</td><td>MPT xác nhận</td></tr>
+<tr><th scope="row">NOT_HANDLED</th><td>Cuộc gọi không được xử lý</td><td>MPT xác nhận</td></tr>
+<tr><th scope="row">MISSED_IVR</th><td>Cuộc gọi nhỡ tại IVR</td><td>MPT xác nhận</td></tr>
+<tr><th scope="row">MISSED_QUEUE</th><td>Cuộc gọi nhỡ tại hàng đợi</td><td>MPT xác nhận</td></tr>
+<tr><th scope="row">FAILED</th><td>Cuộc gọi thất bại</td><td>MPT xác nhận</td></tr></tbody>
+</table></div>
+<p>Tài liệu Webhook liệt kê năm giá trị trên dưới dạng ví dụ. MPT cần xác nhận danh sách đầy đủ, định nghĩa và điều kiện phát sinh. Ý nghĩa trong bảng là diễn giải sơ bộ.</p>
+<ul><li>Chưa có căn cứ xác nhận <code>FAILED</code> bao phủ toàn bộ Technical Failure.</li><li><code>HANDLED</code> xác định trạng thái cuộc gọi, chưa xác nhận nhu cầu của khách hàng đã được giải quyết.</li><li>Một ví dụ trong tài liệu ghi <code>NOT_HANLED</code> thay cho <code>NOT_HANDLED</code>. MPT cần xác nhận cách ghi đúng.</li></ul>
+<h3 lang="en">Required Clarifications from MPT</h3>
+<div class="table-scroll" role="region" aria-label="ID, Nội dung cần xác nhận" tabindex="0"><table id="mpt-questions" class="elicitation-table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Nội dung cần xác nhận</th></tr></thead>
+  <tbody><tr><th scope="row">MPT-Q01</th><td>Danh sách đầy đủ các giá trị call_status</td></tr>
+<tr><th scope="row">MPT-Q02</th><td>Định nghĩa và điều kiện phát sinh từng trạng thái</td></tr>
+<tr><th scope="row">MPT-Q03</th><td>Khả năng phân biệt lỗi kỹ thuật, khách chủ động ngắt máy và không có năng lực phục vụ</td></tr>
+<tr><th scope="row">MPT-Q04</th><td>Trường hợp cuộc gọi gặp sự cố nhưng không phát sinh CDR</td></tr>
+<tr><th scope="row">MPT-Q05</th><td>Khả năng xác định số điện thoại khách hàng từ CDR</td></tr>
+    <tr><th scope="row">MPT-Q06</th><td>Trong từng dạng downtime hoặc maintenance, cuộc gọi nào có thể được ghi nhận CDR, kể cả sự kiện trước khi tới tổng đài?</td></tr>
+    <tr><th scope="row">MPT-Q07</th><td>MPT có ghi nhận và cung cấp được caller trong các tình huống đó không? Điều kiện và giới hạn là gì?</td></tr>
+    <tr><th scope="row">MPT-Q08</th><td>Sau khi hệ thống phục hồi, MPT có thể khôi phục hoặc cung cấp lại dữ liệu nào? Cách nhận biết CDR đến muộn là gì?</td></tr>
+    <tr><th scope="row">MPT-Q09</th><td>MPT có nguồn dữ liệu bổ trợ nào để đối soát cuộc gọi trong thời gian downtime hoặc maintenance?</td></tr>
+  </tbody>
+</table></div>
+<p>Khả năng ghi nhận CDR và caller trong downtime hoặc maintenance vẫn chờ MPT xác nhận.</p>
+      </section>
+
+      <section id="s07" aria-labelledby="s07-heading">
+        <h2 id="s07-heading" lang="en"><span class="section-number">07.</span> Call Failure Scenarios</h2>
+        <p><strong>Proposed · Pending Confirmation</strong></p>
+<h3 lang="en">Business Scenarios</h3>
+<p>BU và MPT cùng đánh giá các tình huống gián đoạn dịch vụ. Năm giá trị call_status trong tài liệu Webhook không giới hạn phạm vi tình huống nghiệp vụ. Nhóm Other / Unknown Causes gồm cả tình huống quan sát được nhưng chưa biết nguyên nhân.</p>
+<div class="table-scroll" role="region" aria-label="ID, Service Disruption Group, Business Scenario" tabindex="0"><table id="business-scenarios" class="elicitation-table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Service Disruption Group</th><th scope="col">Business Scenario</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">BS-01</th><td>Other / Unknown Causes</td><td>Khách gọi hotline nhưng không kết nối được</td></tr>
+    <tr><th scope="row">BS-02</th><td>Customer Abandonment</td><td>Khách chủ động ngắt máy tại IVR/Callbot</td></tr>
+    <tr><th scope="row">BS-03</th><td>Customer Abandonment</td><td>Khách chủ động ngắt máy khi đang chờ tổng đài viên</td></tr>
+    <tr><th scope="row">BS-04</th><td>Service Unavailability</td><td>Không có tổng đài viên sẵn sàng tiếp nhận cuộc gọi</td></tr>
+    <tr><th scope="row">BS-05</th><td>Other / Unknown Causes</td><td>Cuộc gọi kết thúc do hết thời gian chờ</td></tr>
+    <tr><th scope="row">BS-06</th><td>Other / Unknown Causes</td><td>Cuộc gọi bị gián đoạn trong quá trình đàm thoại</td></tr>
+    <tr><th scope="row">BS-07</th><td>Service Unavailability</td><td>Khách gọi ngoài giờ phục vụ</td></tr>
+    <tr><th scope="row">BS-08</th><td>Normal Completion – Control Case</td><td>Cuộc gọi kết thúc bình thường</td></tr>
+    <tr><th scope="row">BS-09</th><td>Technical Failure</td><td>Cuộc gọi bị ảnh hưởng bởi sự cố nhà mạng hoặc đường truyền.</td></tr>
+    <tr><th scope="row">BS-10</th><td>Service Unavailability</td><td>Tổng đài quá tải, ảnh hưởng khả năng tiếp nhận cuộc gọi.</td></tr>
+    <tr><th scope="row">BS-11</th><td>Unplanned Downtime</td><td>Tổng đài ngừng hoạt động đột xuất.</td></tr>
+    <tr><th scope="row">BS-12</th><td>Planned Downtime / Maintenance</td><td>Tổng đài bảo trì hoặc nâng cấp theo kế hoạch.</td></tr>
+    <tr><th scope="row">BS-13</th><td>Other / Unknown Causes</td><td>Cuộc gọi bị gián đoạn do nguyên nhân khác hoặc chưa xác định, ngoài các tình huống đã nêu.</td></tr>
+  </tbody>
+</table></div>
+<p>BS-08 là tình huống đối chứng. Danh sách này phục vụ thảo luận, chưa phải Call Flow chính thức của MPT, chưa được BU xác nhận và chưa được mapping với Call Status. BU ghi nhận lựa chọn gửi SMS tại <a href="#s12">Section 12</a>.</p>
+      </section>
+
+      <section id="s08" aria-labelledby="s08-heading">
+        <h2 id="s08-heading" lang="en"><span class="section-number">08.</span> CDR Coverage &amp; Data Gap Analysis</h2>
+        <p><strong>Proposed · Pending Confirmation</strong></p>
+<h3 lang="en">CDR Mapping &amp; Gap Analysis</h3>
+<div class="table-scroll" role="region" aria-label="Scenario ID, Service Disruption Group, Business Scenario, BU Requirement, MPT Call Status, Data Coverage, Data Gap, Solution Feasibility" tabindex="0"><table id="coverage" class="elicitation-table wide-table">
+  <thead><tr><th scope="col">Scenario ID</th><th scope="col">Service Disruption Group</th><th scope="col">Business Scenario</th><th scope="col">BU Requirement</th><th scope="col">MPT Call Status</th><th scope="col">Data Coverage</th><th scope="col">Data Gap</th><th scope="col">Solution Feasibility</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">BS-01</th><td>Other / Unknown Causes</td><td>Khách gọi hotline nhưng không kết nối được</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-02</th><td>Customer Abandonment</td><td>Khách chủ động ngắt máy tại IVR/Callbot</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-03</th><td>Customer Abandonment</td><td>Khách chủ động ngắt máy khi đang chờ tổng đài viên</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-04</th><td>Service Unavailability</td><td>Không có tổng đài viên sẵn sàng tiếp nhận cuộc gọi</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-05</th><td>Other / Unknown Causes</td><td>Cuộc gọi kết thúc do hết thời gian chờ</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-06</th><td>Other / Unknown Causes</td><td>Cuộc gọi bị gián đoạn trong quá trình đàm thoại</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-07</th><td>Service Unavailability</td><td>Khách gọi ngoài giờ phục vụ</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-08</th><td>Normal Completion – Control Case</td><td>Cuộc gọi kết thúc bình thường</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-09</th><td>Technical Failure</td><td>Cuộc gọi bị ảnh hưởng bởi sự cố nhà mạng hoặc đường truyền.</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-10</th><td>Service Unavailability</td><td>Tổng đài quá tải, ảnh hưởng khả năng tiếp nhận cuộc gọi.</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-11</th><td>Unplanned Downtime</td><td>Tổng đài ngừng hoạt động đột xuất.</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-12</th><td>Planned Downtime / Maintenance</td><td>Tổng đài bảo trì hoặc nâng cấp theo kế hoạch.</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+    <tr><th scope="row">BS-13</th><td>Other / Unknown Causes</td><td>Cuộc gọi bị gián đoạn do nguyên nhân khác hoặc chưa xác định, ngoài các tình huống đã nêu.</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+  </tbody>
+</table></div>
+<p>Business Requirement là nhu cầu hỗ trợ do BU xác nhận. Data Availability là khả năng MPT ghi nhận và cung cấp CDR, caller hoặc dữ liệu bổ trợ. Solution Feasibility là đánh giá của FRT về dữ liệu, khả năng kích hoạt SMS và năng lực phục vụ của kênh thay thế. Các kết luận về downtime, maintenance và Data Gap cần có bằng chứng.</p>
+      </section>
+
+      <section id="s12" aria-labelledby="s12-heading">
+        <h2 id="s12-heading" lang="en"><span class="section-number">12.</span> Business Requirements</h2>
+        <p><strong>Proposed · Pending Confirmation</strong></p>
+<h3 lang="en">Business Requirement Elicitation</h3>
+<p>Xác định nhu cầu của BU E-commerce đối với việc chủ động hỗ trợ khách hàng sau khi tương tác trên kênh Voice gặp sự cố. Phạm vi gồm SMS Trigger, Customer Redirection, SMS Template, SMS Sending Policy và Business Monitoring &amp; Reporting.</p>
+<p>Kết quả lựa chọn phục vụ thảo luận nghiệp vụ và được lưu trên trình duyệt hiện tại; chưa phải kết quả phê duyệt chính thức.</p>
+<p>Chỉ nhập thông tin phục vụ thảo luận. Trường ghi chú và bản mẫu dành cho dữ liệu giả lập. Không nhập thông tin khách hàng, dữ liệu nhạy cảm hoặc thông tin xác thực.</p>
+<h4 lang="en">SMS Trigger</h4>
+<p>BU mong muốn gửi SMS trong những trường hợp nào? Sử dụng Scenario ID tại <a href="#s07">Section 07</a>. Mỗi tình huống bắt đầu ở trạng thái TBD.</p>
+<p>BU có thể thêm tình huống phục vụ thảo luận trên trình duyệt. Tình huống thêm nhận một Scenario ID cục bộ, xuất hiện ở mục 07, 08 và 12, và bắt đầu ở TBD. Giá trị lưu cục bộ chưa phải Business Requirement đã xác nhận.</p>
+<p>BU quyết định nhu cầu gửi SMS theo từng tình huống. Việc một cuộc gọi bị gián đoạn chưa xác lập điều kiện gửi SMS.</p>
+<form id="custom-scenario" class="template-fields custom-scenario-form" hidden>
+  <label>Nhóm tình huống <select id="scenario-group" required><option value="">Chọn nhóm</option><option>Technical Failure</option><option>Service Unavailability</option><option>Planned Downtime / Maintenance</option><option>Unplanned Downtime</option><option>Customer Abandonment</option><option>Other / Unknown Causes</option><option>Normal Completion – Control Case</option></select></label>
+  <label>Mô tả tình huống bổ sung <input id="scenario-description" maxlength="240" required autocomplete="off"></label>
+  <div class="matrix-actions"><button type="submit">Thêm tình huống</button></div>
+  <p id="scenario-message" class="matrix-message" role="status"></p>
+</form>
+<div class="table-scroll" role="region" aria-label="ID, Service Disruption Group, Business Scenario, BU Decision, BU Notes" tabindex="0"><table id="sms-trigger" class="elicitation-table wide-table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Service Disruption Group</th><th scope="col">Business Scenario</th><th scope="col">BU Decision</th><th scope="col">BU Notes</th></tr></thead>
+  <tbody>
+    <tr data-decision="trigger"><th scope="row">BS-01</th><td>Other / Unknown Causes</td><td>Khách gọi hotline nhưng không kết nối được</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-02</th><td>Customer Abandonment</td><td>Khách chủ động ngắt máy tại IVR/Callbot</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-03</th><td>Customer Abandonment</td><td>Khách chủ động ngắt máy khi đang chờ tổng đài viên</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-04</th><td>Service Unavailability</td><td>Không có tổng đài viên sẵn sàng tiếp nhận cuộc gọi</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-05</th><td>Other / Unknown Causes</td><td>Cuộc gọi kết thúc do hết thời gian chờ</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-06</th><td>Other / Unknown Causes</td><td>Cuộc gọi bị gián đoạn trong quá trình đàm thoại</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-07</th><td>Service Unavailability</td><td>Khách gọi ngoài giờ phục vụ</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-08</th><td>Normal Completion – Control Case</td><td>Cuộc gọi kết thúc bình thường</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-09</th><td>Technical Failure</td><td>Cuộc gọi bị ảnh hưởng bởi sự cố nhà mạng hoặc đường truyền.</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-10</th><td>Service Unavailability</td><td>Tổng đài quá tải, ảnh hưởng khả năng tiếp nhận cuộc gọi.</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-11</th><td>Unplanned Downtime</td><td>Tổng đài ngừng hoạt động đột xuất.</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-12</th><td>Planned Downtime / Maintenance</td><td>Tổng đài bảo trì hoặc nâng cấp theo kế hoạch.</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="trigger"><th scope="row">BS-13</th><td>Other / Unknown Causes</td><td>Cuộc gọi bị gián đoạn do nguyên nhân khác hoặc chưa xác định, ngoài các tình huống đã nêu.</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+  </tbody>
+</table></div>
+<h4 lang="en">Customer Redirection</h4>
+<p>Sau khi nhận SMS, BU mong muốn khách hàng thực hiện hành động gì? Zalo Chat là phương án ban đầu do BU đề xuất. BU cần xác nhận đích điều hướng chính thức. RD-02 đến RD-07 là phương án để thảo luận, chưa thuộc phạm vi triển khai đã xác nhận.</p>
+<div class="table-scroll" role="region" aria-label="ID, Redirection Option, Mô tả, BU Confirmation, BU Notes" tabindex="0"><table id="redirection" class="elicitation-table wide-table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Redirection Option</th><th scope="col">Mô tả</th><th scope="col">BU Confirmation</th><th scope="col">BU Notes</th></tr></thead>
+  <tbody><tr data-decision="confirm"><th scope="row">RD-01</th><td>Zalo Chat</td><td>Điều hướng đến kênh tư vấn qua Zalo</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">RD-02</th><td>Website Live Chat</td><td>Điều hướng đến kênh chat trên website</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">RD-03</th><td>Mobile Application</td><td>Điều hướng đến ứng dụng Long Châu</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">RD-04</th><td>Callback Request</td><td>Cho phép khách đăng ký nhu cầu được gọi lại</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">RD-05</th><td>Hotline</td><td>Hướng dẫn khách liên hệ lại hotline</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">RD-06</th><td>Notification Only</td><td>Chỉ gửi thông báo, không điều hướng</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">RD-07</th><td>Other</td><td>Phương án khác do BU đề xuất</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr></tbody>
+</table></div>
+<div class="table-scroll" role="region" aria-label="ID, Requirement Question" tabindex="0"><table id="redirection-questions" class="elicitation-table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Requirement Question</th></tr></thead>
+  <tbody><tr><th scope="row">RD-Q01</th><td>BU mong muốn sử dụng một hay nhiều kênh điều hướng?</td></tr>
+<tr><th scope="row">RD-Q02</th><td>Đường dẫn điều hướng chính thức là gì?</td></tr>
+<tr><th scope="row">RD-Q03</th><td>Kênh điều hướng có thay đổi theo từng tình huống cuộc gọi không?</td></tr>
+<tr><th scope="row">RD-Q04</th><td>Có cần theo dõi khách hàng truy cập đường dẫn từ SMS không?</td></tr>
+<tr><th scope="row">RD-Q05</th><td>Có cần cho phép thay đổi đường dẫn sau khi triển khai không?</td></tr></tbody>
+</table></div>
+<h4 lang="en">SMS Template</h4>
+<p>Nội dung SMS chính thức cần gửi cho khách hàng là gì?</p>
+<div class="table-scroll" role="region" aria-label="ID, Requirement Question, BU Confirmation, BU Notes" tabindex="0"><table id="template-questions" class="elicitation-table wide-table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Requirement Question</th><th scope="col">BU Confirmation</th><th scope="col">BU Notes</th></tr></thead>
+  <tbody><tr data-decision="confirm"><th scope="row">ST-01</th><td>Nội dung SMS chính thức</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">ST-02</th><td>SMS Brandname sử dụng</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">ST-03</th><td>Một template chung hay nhiều template theo từng scenario</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">ST-04</th><td>SMS có chứa đường dẫn điều hướng hay không</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">ST-05</th><td>Đường dẫn điều hướng chính thức</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">ST-06</th><td>Có cần cá nhân hóa nội dung SMS không</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">ST-07</th><td>Đầu mối cung cấp và phê duyệt nội dung SMS</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="confirm"><th scope="row">ST-08</th><td>Nhóm sự cố nào cần SMS Template riêng? Nội dung nào dùng khi nguyên nhân chưa xác định?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+  </tbody>
+</table></div>
+<h5 lang="en">SMS Template Preview</h5>
+<p><strong>Sample Template – Pending BU Confirmation</strong></p>
+<p id="sms-sample">Long Châu rất tiếc vì cuộc gọi của Quý khách chưa được kết nối hoặc bị gián đoạn. Để tiếp tục được hỗ trợ, Quý khách vui lòng truy cập: [URL]</p><div id="sms-template-editor" class="sms-preview" hidden>
+  <div class="template-fields">
+    <label>SMS Brandname <input id="sms-brand" maxlength="60" placeholder="TBD" autocomplete="off"></label>
+    <label>SMS Content <textarea id="sms-content" rows="5" maxlength="1200" autocomplete="off"></textarea></label>
+    <label>Redirection URL <input id="sms-url" type="url" maxlength="300" placeholder="TBD" autocomplete="off"></label>
+    <label>Scenario áp dụng <select id="sms-scenario"><option value="">TBD</option></select></label>
+  </div>
+  <div class="sms-device" aria-label="Xem trước tin nhắn SMS">
+    <div class="sms-device-title">Tin nhắn SMS</div>
+    <div id="sms-preview-brand" class="sms-preview-brand"></div>
+    <p id="sms-preview-body"></p>
+    <div id="sms-preview-scenario"></div>
+    <div>Số ký tự <output id="sms-character-count"></output></div>
+  </div>
+</div>
+<p>Trường nhập gồm SMS Brandname, SMS Content, Redirection URL và Scenario áp dụng. Số ký tự tính trên nội dung hiển thị sau khi thay [URL]. Bản mẫu chỉ dùng để xem trước. FRT SMS Team cần xác nhận encoding và giới hạn trước khi đánh giá SMS segment hoặc chi phí.</p>
+<h4 lang="en">SMS Sending Policy</h4>
+<p>SMS được gửi khi nào và theo nguyên tắc nào? BU xác nhận các quyết định dưới đây trước khi Call Center Hub chuyển thành Business Rules.</p>
+<div class="table-scroll" role="region" aria-label="ID, Requirement Question, BU Confirmation, BU Notes" tabindex="0"><table id="sending-policy" class="elicitation-table wide-table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Requirement Question</th><th scope="col">BU Confirmation</th><th scope="col">BU Notes</th></tr></thead>
+  <tbody><tr data-decision="confirm"><th scope="row">SP-01</th><td>Gửi ngay khi cuộc gọi kết thúc hay sau một khoảng thời gian?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">SP-02</th><td>Nếu khách gọi lại và được hỗ trợ thành công trước thời điểm gửi thì có hủy SMS không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">SP-03</th><td>Nếu khách gọi lỗi nhiều lần liên tiếp thì gửi một hay nhiều SMS?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">SP-04</th><td>Có giới hạn số SMS trên mỗi khách hàng trong một khoảng thời gian không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">SP-05</th><td>Có gửi SMS ngoài giờ phục vụ không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">SP-06</th><td>Nếu kênh hỗ trợ thay thế không hoạt động thì xử lý như thế nào?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">SP-07</th><td>Có nhóm khách hàng hoặc cuộc gọi cần loại trừ không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">SP-08</th><td>BU có cần thay đổi template, URL hoặc chính sách gửi sau triển khai không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">SP-09</th><td>Phạm vi hotline, tenant hoặc nhóm dịch vụ áp dụng là gì?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">SP-10</th><td>Có yêu cầu dừng hoặc tạm ngưng gửi SMS khi phát sinh sự cố diện rộng không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="confirm"><th scope="row">SP-11</th><td>BU muốn gửi SMS trong hay sau downtime đột xuất hoặc maintenance theo kế hoạch? Điều kiện áp dụng cho mỗi loại là gì?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="confirm"><th scope="row">SP-12</th><td>BU có muốn gửi SMS khi chưa xác định nguyên nhân gián đoạn không? Nếu có, cần điều kiện gì?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="confirm"><th scope="row">SP-13</th><td>Trong sự cố diện rộng, giới hạn gửi SMS và điều kiện tạm dừng hoặc gửi lại là gì?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="confirm"><th scope="row">SP-14</th><td>Nếu nhận CDR muộn sau khi hệ thống phục hồi, có còn gửi SMS không? Xử lý thế nào nếu khách đã được hỗ trợ hoặc yêu cầu gửi đã kích hoạt?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+    <tr data-decision="confirm"><th scope="row">SP-15</th><td>Kênh hỗ trợ thay thế có thể tiếp nhận nhu cầu trong downtime hoặc sự cố diện rộng không? Điều kiện nào yêu cầu hoãn gửi hoặc đổi kênh?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+  </tbody>
+</table></div>
+<h4 lang="en">Business Monitoring &amp; Reporting</h4>
+<div class="table-scroll" role="region" aria-label="ID, Requirement Question, BU Confirmation, BU Notes" tabindex="0"><table id="monitoring" class="elicitation-table wide-table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Requirement Question</th><th scope="col">BU Confirmation</th><th scope="col">BU Notes</th></tr></thead>
+  <tbody><tr data-decision="confirm"><th scope="row">MR-01</th><td>Có cần theo dõi số cuộc gọi đủ điều kiện gửi SMS không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">MR-02</th><td>Có cần theo dõi số SMS đã kích hoạt, thành công và thất bại không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">MR-03</th><td>Có cần theo dõi khách hàng truy cập đường dẫn trong SMS không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">MR-04</th><td>Có cần theo dõi khách hàng tiếp tục được hỗ trợ qua kênh thay thế không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">MR-05</th><td>Có cần Dashboard, báo cáo định kỳ hoặc export dữ liệu không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr>
+<tr data-decision="confirm"><th scope="row">MR-06</th><td>Có nhu cầu theo dõi và quản lý chi phí SMS không?</td><td class="decision-cell">TBD</td><td class="note-cell"></td></tr></tbody>
+</table></div>
+<p>BU xác nhận nhu cầu theo dõi và báo cáo trước khi xác định Reporting Requirements hoặc phạm vi Dashboard.</p>
+<h4 lang="en">Requirement Ownership</h4>
+<div class="table-scroll" role="region" aria-label="Nội dung, BU E-commerce, Call Center Hub, MPT, FRT SMS Team" tabindex="0"><table id="ownership" class="elicitation-table wide-table">
+  <thead><tr><th scope="col">Nội dung</th><th scope="col">BU E-commerce</th><th scope="col">Call Center Hub</th><th scope="col">MPT</th><th scope="col">FRT SMS Team</th></tr></thead>
+  <tbody><tr><th scope="row">Business Scenario</th><td>Xác nhận</td><td>Phân tích</td><td>Đối chiếu CDR</td><td>—</td></tr>
+<tr><th scope="row">Redirection Channel</th><td>Quyết định</td><td>Đánh giá</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">SMS Template</th><td>Cung cấp, phê duyệt</td><td>Tổng hợp</td><td>—</td><td>Đánh giá khả năng hỗ trợ</td></tr>
+<tr><th scope="row">Sending Policy</th><td>Xác nhận</td><td>Thiết kế Business Rule</td><td>—</td><td>Đánh giá giới hạn gửi</td></tr>
+<tr><th scope="row">Monitoring</th><td>Xác nhận nhu cầu</td><td>Đánh giá giải pháp</td><td>Cung cấp dữ liệu liên quan</td><td>Cung cấp trạng thái SMS</td></tr></tbody>
+</table></div>
+<p>Đây là phân công đề xuất để các bên thống nhất, chưa phải RACI chính thức. Trách nhiệm của MPT giới hạn ở năng lực ghi nhận và cung cấp dữ liệu cuộc gọi.</p>
+        <div class="matrix-actions" id="eli-actions" hidden>
+          <button type="button" id="eli-reset">Đặt lại bản làm việc</button>
+          <button type="button" id="eli-export">Xuất CSV</button>
+        </div>
+        <p class="matrix-message" id="eli-message" role="status"></p>
+        <dialog id="eli-reset-dialog" class="reset-dialog" aria-labelledby="eli-reset-title">
+          <h3 id="eli-reset-title">Đặt lại bản làm việc?</h3>
+          <p>Thao tác này đưa các lựa chọn, ghi chú và bản mẫu SMS trên trình duyệt về mặc định.</p>
+          <form method="dialog" class="matrix-actions">
+            <button value="cancel" autofocus>Giữ bản làm việc</button>
+            <button value="reset">Xác nhận đặt lại</button>
+          </form>
+        </dialog>
+      </section>
+
       <section id="s16">
         <h2 id="success-metrics" lang="en"><span class="section-number">16.</span> Success Metrics</h2>
         <table aria-labelledby="success-metrics">
@@ -357,6 +685,39 @@
           </tbody>
         </table>
         <p class="alignment">Baseline, target và phương pháp đo lường đang chờ thống nhất với BU.</p>
+<h3 lang="en">Proposed Success Metrics</h3>
+<h4 lang="en">Technical Success Metrics</h4>
+<div class="table-scroll" role="region" aria-label="ID, Metric, Tử số, Mẫu số" tabindex="0"><table id="technical-metrics" class="elicitation-table wide-table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Metric</th><th scope="col">Tử số</th><th scope="col">Mẫu số</th></tr></thead>
+  <tbody><tr><th scope="row">M01</th><td>Call Failure Detection Coverage</td><td>Số cuộc gọi thuộc các Business Scenario do BU xác nhận và được nhận diện đúng</td><td>Tổng số cuộc gọi thực tế thuộc các Business Scenario do BU xác nhận trong kỳ đo</td></tr>
+<tr><th scope="row">M02</th><td>Customer Identification Rate</td><td>Số cuộc gọi được nhận diện đúng và có số điện thoại khách hàng hợp lệ</td><td>Tổng số cuộc gọi được nhận diện đúng</td></tr>
+<tr><th scope="row">M03</th><td>SMS Trigger Rate</td><td>Số cuộc gọi đủ điều kiện đã kích hoạt yêu cầu gửi SMS</td><td>Tổng số cuộc gọi thực tế đủ điều kiện theo các Business Scenario và chính sách gửi do BU xác nhận</td></tr>
+<tr><th scope="row">M04</th><td>SMS Delivery Rate</td><td>Số SMS được xác nhận chuyển phát thành công</td><td>Tổng số SMS được gửi đến SMS Service để chuyển phát</td></tr></tbody>
+</table></div>
+<h4 lang="en">Business Success Metrics</h4>
+<div class="table-scroll" role="region" aria-label="ID, Metric, Tử số, Mẫu số" tabindex="0"><table id="business-metrics" class="elicitation-table wide-table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Metric</th><th scope="col">Tử số</th><th scope="col">Mẫu số</th></tr></thead>
+  <tbody><tr><th scope="row">M05</th><td>Zalo Conversion Rate</td><td>Số khách hàng nhận SMS và phát sinh tương tác Zalo có thể liên kết với SMS Fallback</td><td>Tổng số khách hàng được chuyển phát thành công SMS điều hướng Zalo</td></tr>
+<tr><th scope="row">M06</th><td>Customer Interaction Recovery Rate</td><td>Số khách hàng thuộc nhóm cần hỗ trợ thay thế được tiếp tục hỗ trợ thành công</td><td>Tổng số khách hàng cần hỗ trợ thay thế theo các Business Scenario do BU xác nhận, sau khi áp dụng quy tắc chống trùng</td></tr></tbody>
+</table></div>
+<p>Nếu BU chọn kênh điều hướng khác ngoài Zalo, đánh giá lại M05 hoặc đề xuất Alternative Channel Conversion Rate để BU xác nhận.</p>
+<h4 lang="en">Calculation Principle</h4>
+<p>Metric Rate (%) = Tử số / Mẫu số × 100%.</p>
+<ul><li>Nếu mẫu số bằng 0, hiển thị N/A.</li><li>Tử số và mẫu số dùng cùng kỳ đo và phạm vi Business Scenario do BU xác nhận. M02, M04 và M05 tiếp tục dùng các tập con đủ điều kiện trong phạm vi đó.</li><li>M01–M03 tính theo cuộc gọi. M04 tính theo SMS. M05–M06 tính theo khách hàng.</li><li>Cần thống nhất quy tắc định danh, chống trùng và attribution window.</li><li>Chỉ tính SMS retry theo quy tắc đếm SMS nghiệp vụ đã thống nhất.</li></ul>
+<h4 lang="en">Data Source &amp; Measurement Feasibility</h4>
+<div class="table-scroll" role="region" aria-label="Metric, Nguồn dữ liệu dự kiến, Điều kiện đo lường" tabindex="0"><table id="measurement" class="elicitation-table">
+  <thead><tr><th scope="col">Metric</th><th scope="col">Nguồn dữ liệu dự kiến</th><th scope="col">Điều kiện đo lường</th></tr></thead>
+  <tbody><tr><th scope="row">M01</th><td>MPT và Call Center Hub</td><td>Có nguồn đối soát độc lập xác định tổng số cuộc gọi thực tế thuộc phạm vi</td></tr>
+<tr><th scope="row">M02</th><td>CDR Webhook</td><td>Xác nhận trường chứa số điện thoại khách hàng hợp lệ</td></tr>
+<tr><th scope="row">M03</th><td>Business Rule và Trigger Log</td><td>Có log ghi nhận điều kiện và kết quả kích hoạt</td></tr>
+<tr><th scope="row">M04</th><td>FRT SMS Service</td><td>Có Delivery Report hoặc trạng thái chuyển phát tương ứng</td></tr>
+<tr><th scope="row">M05</th><td>SMS Tracking và Zalo</td><td>Có khả năng liên kết khách nhận SMS với tương tác Zalo</td></tr>
+<tr><th scope="row">M06</th><td>CDR, SMS, Zalo/CRM</td><td>Có khả năng liên kết hành trình và kết quả hỗ trợ</td></tr></tbody>
+</table></div>
+<h4 lang="en">Measurement Limitations</h4>
+<ul><li><strong>M01:</strong> Tổng số cuộc gọi thực tế cần đối soát bằng nguồn độc lập để bao gồm cả tình huống thuộc phạm vi bị thiếu CDR hoặc Webhook chưa đến. Nếu chưa đủ bằng chứng cho mẫu số, giữ TBD. CDR đã nhận chỉ là một nguồn đối chiếu.</li><li><strong>M05:</strong> Cần xác nhận khả năng liên kết tương tác Zalo với SMS Fallback.</li><li><strong>M06:</strong> BU cần định nghĩa tiêu chí Customer Interaction Recovery. Lượt truy cập hoặc tin nhắn riêng lẻ chưa đủ để xác định khách hàng đã được hỗ trợ thành công.</li></ul>
+<h4 lang="en">Baseline &amp; Target</h4>
+<p>Baseline, Target, Measurement Period và Measurement Method đều ở trạng thái TBD.</p>
       </section>
     </main>
   </div>
@@ -399,6 +760,244 @@
     window.addEventListener("hashchange", updateOnFrame);
     window.addEventListener("pageshow", updateOnFrame);
     measureSidebar();
+
+    const elicitation = document.getElementById("s12");
+    const storageKey = "icf-sms:business-requirement-elicitation:v1";
+    const message = document.getElementById("eli-message");
+    const template = {
+      brand: document.getElementById("sms-brand"),
+      content: document.getElementById("sms-content"),
+      url: document.getElementById("sms-url"),
+      scenario: document.getElementById("sms-scenario")
+    };
+    const optionSets = {
+      trigger: ["TBD", "Gửi SMS", "Không gửi SMS"],
+      confirm: ["TBD", "Đồng ý", "Không đồng ý", "Cần làm rõ"]
+    };
+    const sample = document.getElementById("sms-sample").textContent;
+    const printFields = new Map();
+    function setupDecision(row) {
+      const id = row.cells[0].textContent;
+      const isScenario = row.dataset.decision === "trigger";
+      const group = isScenario ? row.cells[1].textContent : "";
+      const title = row.cells[isScenario ? 2 : 1].textContent;
+      const decision = document.createElement("select");
+      const notes = document.createElement("textarea");
+      decision.setAttribute("aria-label", "Lựa chọn " + id);
+      notes.setAttribute("aria-label", "Ghi chú " + id);
+      notes.setAttribute("autocomplete", "off");
+      notes.placeholder = "Ghi chú của BU";
+      notes.maxLength = 800;
+      notes.rows = 2;
+      const allowed = optionSets[row.dataset.decision];
+      allowed.forEach(label => decision.add(new Option(label, label)));
+      for (const [cell, control] of [[row.querySelector(".decision-cell"), decision], [row.querySelector(".note-cell"), notes]]) {
+        const printable = document.createElement("span");
+        printable.className = "print-choice";
+        printFields.set(control, printable);
+        cell.replaceChildren(control, printable);
+      }
+      if (isScenario) {
+        template.scenario.add(new Option(id + " · " + title, id));
+      }
+      return { id, group, title, decision, notes, allowed };
+    }
+    const choices = Array.from(elicitation.querySelectorAll("[data-decision]"), setupDecision);
+    const customScenarios = [];
+    const customForm = document.getElementById("custom-scenario");
+    const groupSelect = document.getElementById("scenario-group");
+    const customDescription = document.getElementById("scenario-description");
+    const customMessage = document.getElementById("scenario-message");
+    const validGroups = new Set(Array.from(groupSelect.options, option => option.value).filter(Boolean));
+    const scenarioTables = Object.fromEntries(
+      ["business-scenarios", "coverage", "sms-trigger"].map(id => [id, document.getElementById(id).tBodies[0]])
+    );
+
+    function appendScenarioRow(table, values, interactive = false) {
+      const row = table.insertRow();
+      row.dataset.customScenario = values[0];
+      values.forEach((value, index) => {
+        const cell = document.createElement(index === 0 ? "th" : "td");
+        if (index === 0) cell.scope = "row";
+        cell.textContent = value;
+        row.append(cell);
+      });
+      if (interactive) {
+        row.dataset.decision = "trigger";
+        row.cells[3].className = "decision-cell";
+        row.cells[4].className = "note-cell";
+        choices.push(setupDecision(row));
+      }
+    }
+
+    function addScenario(scenario) {
+      const {id, group, title} = scenario;
+      const row = [id, group, title];
+      customScenarios.push(scenario);
+      appendScenarioRow(scenarioTables["business-scenarios"], row);
+      appendScenarioRow(scenarioTables.coverage, [...row, "TBD", "TBD", "TBD", "TBD", "TBD"]);
+      appendScenarioRow(scenarioTables["sms-trigger"], [...row, "TBD", ""], true);
+    }
+
+    function restoreScenarios(saved = []) {
+      for (const {id} of customScenarios) {
+        for (const table of Object.values(scenarioTables)) table.querySelector('[data-custom-scenario="' + id + '"]')?.remove();
+        template.scenario.querySelector('option[value="' + id + '"]')?.remove();
+        const index = choices.findIndex(choice => choice.id === id);
+        const [choice] = choices.splice(index, 1);
+        printFields.delete(choice.decision);
+        printFields.delete(choice.notes);
+      }
+      customScenarios.length = 0;
+      if (!Array.isArray(saved)) return;
+      for (const item of saved.slice(0, 30)) {
+        if (!item || typeof item.title !== "string" || !validGroups.has(item.group) ||
+            !/^BS-LOCAL-\d{2}$/.test(item.id) || customScenarios.some(scenario => scenario.id === item.id)) continue;
+        const title = item.title.trim().slice(0, 240);
+        if (title && !restrictedText(title)) addScenario({id:item.id, group:item.group, title});
+      }
+    }
+
+    function readDraft() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey)) ?? {};
+      } catch {
+        return {};
+      }
+    }
+
+    function restoreDraft(draft) {
+      restoreScenarios(draft.scenarios);
+      customForm.reset();
+      customMessage.textContent = "";
+      for (const { id, decision, notes, allowed } of choices) {
+        const saved = draft.rows?.[id];
+        decision.value = allowed.includes(saved?.decision) ? saved.decision : "TBD";
+        notes.value = typeof saved?.notes === "string" ? saved.notes.slice(0, notes.maxLength) : "";
+      }
+      for (const [key, field] of Object.entries(template)) {
+        const value = draft.template?.[key];
+        field.value = typeof value === "string" ? value.slice(0, field.maxLength > 0 ? field.maxLength : 30) : (key === "content" ? sample : "");
+      }
+      if (template.scenario.selectedIndex < 0) template.scenario.value = "";
+      refreshPreview();
+    }
+
+    function refreshPreview() {
+      const url = template.url.value.trim();
+      const content = url ? template.content.value.replaceAll("[URL]", () => url) : template.content.value;
+      document.getElementById("sms-preview-brand").textContent = template.brand.value || "Brandname · TBD";
+      document.getElementById("sms-preview-body").textContent = content;
+      document.getElementById("sms-preview-scenario").textContent = "Scenario · " + (template.scenario.value || "TBD");
+      document.getElementById("sms-character-count").value = Array.from(content).length;
+      for (const [field, label] of printFields) label.textContent = field.value;
+    }
+
+    function collectDraft() {
+      return {
+        scenarios: customScenarios,
+        rows: Object.fromEntries(choices.map(({ id, decision, notes }) => [id, {decision: decision.value, notes: notes.value}])),
+        template: Object.fromEntries(Object.entries(template).map(([key, field]) => [key, field.value]))
+      };
+    }
+
+    function hasRestrictedInput(draft) {
+      const url = draft.template.url.trim();
+      if (url) {
+        try {
+          const parsed = new URL(url);
+          if (!["http:", "https:"].includes(parsed.protocol) || parsed.username || parsed.password) return true;
+        } catch {
+          return true;
+        }
+      }
+      return [draft.template.brand, draft.template.content, ...draft.scenarios.map(item => item.title),
+        ...Object.values(draft.rows).map(row => row.notes)].some(restrictedText);
+    }
+
+    function restrictedText(value) {
+      return /[\w.%+-]+@[\w.-]+\.[a-z]{2,}|(?:^|\D)(?:\+?\d[ .()-]*){9,}(?=\D|$)|(?:api[_ -]?key|password|bearer|access[_ -]?token)\s*[:=]/i.test(value);
+    }
+
+    function saveDraft() {
+      refreshPreview();
+      const draft = collectDraft();
+      if (hasRestrictedInput(draft)) {
+        message.textContent = "Chưa lưu. Kiểm tra định dạng URL và bỏ dữ liệu nhạy cảm khỏi nội dung nhập.";
+        return;
+      }
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(draft));
+        message.textContent = "Đã lưu bản làm việc trên trình duyệt này.";
+      } catch {
+        message.textContent = "Trình duyệt chưa lưu được bản làm việc. Bạn có thể xuất CSV.";
+      }
+    }
+
+    function csvCell(value) {
+      const guarded = /^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(value) ? "'" + value : value;
+      return '"' + guarded.replaceAll('"', '""') + '"';
+    }
+
+    elicitation.addEventListener("input", event => {
+      if (!customForm.contains(event.target)) saveDraft();
+    });
+    customForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const title = customDescription.value.trim();
+      if (!title || !validGroups.has(groupSelect.value) || restrictedText(title)) {
+        customMessage.textContent = "Chọn nhóm và nhập mô tả không chứa dữ liệu nhạy cảm.";
+        return;
+      }
+      const next = Math.max(0, ...customScenarios.map(item => Number(item.id.slice(-2)))) + 1;
+      if (customScenarios.length >= 30 || next > 99) {
+        customMessage.textContent = "Bản làm việc đã đạt giới hạn tình huống bổ sung.";
+        return;
+      }
+      const id = "BS-LOCAL-" + String(next).padStart(2, "0");
+      addScenario({id, group:groupSelect.value, title});
+      saveDraft();
+      customForm.reset();
+      customMessage.textContent = "Đã thêm " + id + " vào mục 07, 08 và 12.";
+    });
+    const resetDialog = document.getElementById("eli-reset-dialog");
+    document.getElementById("eli-reset").addEventListener("click", () => {
+      resetDialog.returnValue = "";
+      resetDialog.showModal();
+    });
+    resetDialog.addEventListener("close", () => {
+      if (resetDialog.returnValue !== "reset") return;
+      restoreDraft({});
+      saveDraft();
+    });
+    document.getElementById("eli-export").addEventListener("click", () => {
+      const draft = collectDraft();
+      if (hasRestrictedInput(draft)) {
+        message.textContent = "Chưa xuất CSV. Kiểm tra định dạng URL và bỏ dữ liệu nhạy cảm khỏi nội dung nhập.";
+        return;
+      }
+      const records = [
+        ["Mã", "Nội dung", "Lựa chọn cục bộ (chưa phê duyệt)", "Ghi chú", "Service Disruption Group"],
+        ...choices.map(({ id, group, title, decision, notes }) => [id, title, decision.value, notes.value, group]),
+        ["PREVIEW-BRAND", "SMS Brandname", "", draft.template.brand, ""],
+        ["PREVIEW-CONTENT", "SMS Content", "", draft.template.content, ""],
+        ["PREVIEW-URL", "Redirection URL", "", draft.template.url, ""],
+        ["PREVIEW-SCENARIO", "Scenario áp dụng", "", draft.template.scenario, ""]
+      ];
+      const csv = records.map(row => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+      const url = URL.createObjectURL(new Blob(["\uFEFF", csv], {type: "text/csv;charset=utf-8"}));
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "icf-sms-requirement-elicitation.csv";
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    restoreDraft(readDraft());
+    customForm.hidden = false;
+    document.getElementById("sms-template-editor").hidden = false;
+    document.getElementById("eli-actions").hidden = false;
   </script>
 </body>
 </html>
